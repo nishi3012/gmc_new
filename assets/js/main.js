@@ -540,40 +540,64 @@ const newsStories = [
 ];
 
 const newsContent = document.querySelector(".news-video-content");
-const newsSource = document.querySelector(".news-source");
+const newsImage = document.querySelector(".news-story-image");
+const newsImageLink = document.querySelector(".news-image-link");
 const newsStoryLink = document.querySelector(".news-story-link");
 const newsPrevious = document.querySelector(".news-prev");
 const newsNext = document.querySelector(".news-next");
 let currentNewsStory = 0;
+let newsAutoplay = null;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function showNewsStory(index) {
 
-    if (!newsContent || !newsSource || !newsStoryLink) return;
+    if (!newsContent || !newsImage || !newsImageLink || !newsStoryLink) return;
 
     currentNewsStory = (index + newsStories.length) % newsStories.length;
 
     const story = newsStories[currentNewsStory];
 
-    newsSource.textContent = story.source;
+    newsImage.src = story.image;
+    newsImage.alt = story.source + " article: " + story.title;
+    newsImageLink.href = story.url;
     newsStoryLink.href = story.url;
-    newsStoryLink.querySelector("strong").textContent = story.title;
-    newsContent.style.backgroundImage =
-        "linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.35)), url('" +
-        story.image +
-        "')";
+    newsStoryLink.textContent = "Read more";
+
+    if (!prefersReducedMotion) {
+        newsContent.classList.remove("is-changing");
+        void newsContent.offsetWidth;
+        newsContent.classList.add("is-changing");
+    }
+
+}
+
+function stopNewsAutoplay() {
+
+    if (newsAutoplay !== null) {
+        window.clearInterval(newsAutoplay);
+        newsAutoplay = null;
+    }
 
 }
 
 if (newsPrevious && newsNext) {
 
     newsPrevious.addEventListener("click", function () {
+        stopNewsAutoplay();
         showNewsStory(currentNewsStory - 1);
     });
 
     newsNext.addEventListener("click", function () {
+        stopNewsAutoplay();
         showNewsStory(currentNewsStory + 1);
     });
 
     showNewsStory(currentNewsStory);
+
+    if (!prefersReducedMotion) {
+        newsAutoplay = window.setInterval(function () {
+            showNewsStory(currentNewsStory + 1);
+        }, 5000);
+    }
 
 }

@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>NMC India Attendance | Dashboard</title>
+        <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+        <link rel="stylesheet" type="text/css" href="nmc-assets/css/bootstrap.min.css"/>
+        <link href="nmc-assets/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+        <link href="nmc-assets/css/ionicons.min.css" rel="stylesheet" type="text/css" />
+        <link href="nmc-assets/css/style.css" rel="stylesheet" type="text/css" />
+		<link rel="stylesheet" href="nmc-assets/css/select2.css">
+		<link rel="stylesheet" href="nmc-assets/css/select2-bootstrap.css">
+           <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+        <!--[if lt IE 9]>
+          <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+          <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+        <![endif]-->
+        <script type="text/javascript">
+	function changefontsize(e) { var t = $("body").css("font-size"); t = t.replace(/\D/g, ""), t > 30 && (t = 30), 9 > t && (t = 9), "plus" == e ? (t++, $("*").css("font-size", t + "px")) : "minus" == e ? (t--, $("*").css("font-size", t + "px")) : (t = 12, $("*").css("font-size", t + "px")) }	
+	
+	function normal(){
+
+	location.reload(); 
+	}
+</script>
+    <meta name="csrf-name" content="li_token">
+<meta name="csrf-token" content="a8a66ec81ad278ab6bafbf8b11020990">
+            <script src="nmc-assets/js/jquery.min.js"></script>
+</head>
+	
+    <body class="skin-black"  onload="change_layout()">
+        <!-- header logo: style can be found in header.less -->
+        <header class="header">
+           <a href="https://gmcmum.nmcindia.ac.in/" class="logo">
+                <!-- Add the class icon to your logo image or logo icon to add the margining -->
+                NMC India Attendance				            </a>
+			
+			
+            <!-- Header Navbar: style can be found in header.less -->
+            <nav class="navbar navbar-static-top" role="navigation">
+                <!-- Sidebar toggle button-->
+                <a href="#" class="navbar-btn sidebar-toggle" data-toggle="offcanvas" role="button">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+				 <a style="margin-right:5px; font-size: 22px;" href="/screenreader"><i class="fa fa-wheelchair" aria-hidden="true" title="Screen Reader Accessibility"></i></a> 
+                <button style="margin-right:5px; font-size: 15px;width:3%;padding:5px;" href="javascript:void(0);" onclick="changefontsize('minus');" title="Font Decrease">A-</button>
+                <button style="margin-right:5px; font-size: 15px;width:3%;padding:5px;" href="javascript:void(0);" onclick="return normal();" title="Normal Font"> A &nbsp;</button>
+                <button style="margin-right:5px; font-size: 15px;width:3%;padding:5px;" href="javascript:void(0);" onclick="changefontsize('plus');" title="Font Increase">A+</i></button>
+               
+				<!--<marquee scrollamount="8" width="85%" style="padding-top:10px;"><center><a style="font-size: 18px; color:#ca063e;" target="1">*<b>Due to Technical Maintainence between 12:00 - 12:10 on (04/07/2024) Attendance Marking may be affected/<b>  (04/07/2024) 12:00 - 12:10 के बीच तकनीकी रखरखाव के कारण उपस्थिति अंकन प्रभावित हो सकता है</a> </center></marquee>-->
+				
+                    <!-- <a href="#" class="navbar-btn sidebar-toggle" data-toggle="offcanvas" role="button" style="font-size:18px; font-weight:bold; color:#000; margin-top:0px;">
+                       <span>
+                        
+                        </span></a>-->
+				 
+ 				<marquee scrollamount="8" width="65%" style="padding-top:10px;font-size: 18px; color:#ca063e;"><center><!--<b> *** Nodal Officer of the Organization is responsible for attendance data of their organization. Nodal Officer to download the data on regular basis. **AadhaarBAS app is now live on Google Play Store (Android) and AppStore(iOS) May download the latest APP.  AadhaarFACERD has been upgraded. In case of ERROR 904, kindly update your AadhaarFACERD from PlayStore/AppStore.</b>--> 
+ 				
+				<!-- iOS App is now availabe. iOS ऐप अब उपलब्ध है | TOUCHLESS TERMINAL:</b> BAS Client using QR Code and FACE/IRIS based Authentication is now available! Nodal Officer / Bio-Metric Device Admin may download the client from their login./<b> स्पर्श रहित टर्मिनल: </b> क्यूआर कोड और फेस/आईआरआईएस आधारित प्रमाणीकरण का उपयोग करने वाला बीएएस क्लाइंट अब उपलब्ध है! नोडल अधिकारी/बायोमेट्रिक उपकरण व्यवस्थापक क्लाइंट को उनके लॉगिन से डाउनलोड कर सकते हैं|-->
+ 				<!--<b style="color:blue;font-size: 18px;">Devices with old client will be discontinued from 18th May 2022. Communicaton has been sent to Bio Device Admin for necessary action if not taken. 18 मई 2022 से पुराने क्लाइंट वाले उपकरण बंद कर दिए जाएंगे। आवश्यक कार्रवाई के लिए बायोमेट्रिक  उपकरण व्यवस्थापक को सूचना भेज दिया गया है।</b>-->
+				   <b> 
+					 *** Nodal Officer of the Organization is responsible for attendance data of their organization. Nodal Officer to download the data on regular basis.
+				    AadhaarBAS app is now live on Google Play Store (Android) and AppStore(iOS) May download the latest APP. AadhaarFACERD has been upgraded. In case of ERROR 904, kindly update your AadhaarFACERD from PlayStore/AppStore.
+				   </b>
+				
+				   </center></marquee>
+				
+				 <div align="right" style="width:15%; float:right;"><div style="margin-top:10px; float:left;">
+				  
+								</div>
+				
+				<!--Multi language script start-->
+                       <div class="form-group21" style="width:95px!important;float:right;position:relative;top:6px; margin-right:5px;"> 
+				 
+		<div class="select">
+		  <select onchange="javascript:window.location.href='https://gmcmum.nmcindia.ac.in/languageswitcher/switchLang/'+this.value;">			
+			<option value="english" >English</option>
+            <option value="hindi" >हिन्दी</option>
+		</select>
+		<div class="select__arrow"></div>
+	</div>					 
+                     </div> 
+                        <!--Multi language script end-->
+				
+				<!--div class="navbar-right voffset1">
+                    <span class="aadhaar" title="Aadhaar"></span></div-->
+				<!--<div class="navbar-right voffset1">
+                 
+					   <span class="aadhaar" title="Aadhaar"></span>					   
+				  
+                </div>-->
+				
+				
+            </nav>
+			
+			
+        </header>
+		
+		
+		
+		
+        <div class="wrapper row-offcanvas row-offcanvas-left">
+    <aside class="left-side sidebar-offcanvas">
+                <!-- sidebar: style can be found in sidebar.less -->
+                <section class="sidebar">
+                    
+                    <ul class="sidebar-menu">
+						<li class="active"> <a href="https://gmcmum.nmcindia.ac.in/"> <i class="fa fa-dashboard"></i> <span>Dashboard</span> </a></li>
+						 								 
+						       						       <li><a href="https://gmcmum.nmcindia.ac.in/org_onboarding"><i class="fa fa-building-o"></i> Organization Registration</a></li>
+							
+							  							
+							<!--Added on 18-12-2024 by Khabiruddin-->	
+						<li class="treeview"> <a href="https://gmcmum.nmcindia.ac.in/"> <i class="fa fa-smile-o"></i> <span>Face Authentication</span> <i class="fa fa-angle-left pull-right"></i> </a>
+						<ul class="treeview-menu">
+                     				<!--	 <li><a href="https://gmcmum.nmcindia.ac.in/update/emplogin/loginbyId/"> <i class="fa fa-download"></i> <span>Download Personal Client </span> </a> </li>-->		
+														<li><a href="https://attendance.gov.in/assets/doc/AEBAS_Nodal_Presentation.pdf" target="_blank"><i class="fa fa-angle-double-right"></i> Nodal Face PPT</a></li>
+							<li><a href="https://attendance.gov.in/assets/doc/AEBAS_FaceAuth_PersonalDevice_Nodal_Settings.pdf" target="_blank"> <i class="fa fa-angle-double-right"></i>NodalSettings-Personal Device</a></li>
+							<li><a href="https://attendance.gov.in/assets/doc/AEBAS_FaceAuth_InstallationGuide_PersonalDevice.pdf" target="_blank"><i class="fa fa-angle-double-right"></i> Device Installation Guide </a></li>
+
+						</ul> 
+							
+							
+							
+							 							  <li><a href="https://gmcmum.nmcindia.ac.in/org_nodal_update/nodalupdate"><i class="fa fa-building-o"></i> Request Nodal Update</a></li>
+					      					  
+					  <li class="treeview"> <a href="#"> <i class="fa fa-tablet"></i> <span>Attendance Reports</span> <i class="fa fa-angle-left pull-right"></i> </a>
+						<ul class="treeview-menu">
+						  <li><a href="https://gmcmum.nmcindia.ac.in/reports/regemp"> <i class="fa fa-angle-double-right"></i> <span> Registered Users</span> </a> </li>
+						  <li><a href="https://gmcmum.nmcindia.ac.in/reports/activeuser"><i class="fa fa-angle-double-right"></i> Present Today</a></li>
+					       
+                                   	  <li><a href="https://gmcmum.nmcindia.ac.in/reports/device"><i class="fa fa-angle-double-right"></i> Device</a></li>
+						 
+						</ul>
+					  </li>
+						
+												<li>
+								<a href="https://gmcmum.nmcindia.ac.in/auth/login">
+									<i class="fa fa-unlock"></i> <span>Login</span> 
+								</a>
+							</li>
+				  
+						   						
+						<li class="treeview"> <a href="https://gmcmum.nmcindia.ac.in/"> <i class="fa fa-volume-up"></i> <span>Announcement</span> <i class="fa fa-angle-left pull-right"></i> </a>
+                                                    <ul class="treeview-menu">
+						  
+                          <li><a href="https://gmcmum.nmcindia.ac.in/public_announcement"><i class="fa fa-angle-double-right"></i>New Features (Software)<!--<img src="https://gmcmum.nmcindia.ac.in/assets/img/new.gif" style="margin:-10px 1px 0px 4px;" />--></a></li>
+                          <li><a href="https://attendance.gov.in/public_announcement/down" target="_blank"><i class="fa fa-angle-double-right"></i>Fluctuation in Services<!--<img src="https://gmcmum.nmcindia.ac.in/assets/img/new.gif" style="margin:-10px 1px 0px 4px;" />--></a></li>
+						 <!-- <li><a href="https://gmcmum.nmcindia.ac.in/public_announcement/inform"><i class="fa fa-angle-double-right"></i>Information<img src="https://gmcmum.nmcindia.ac.in/assets/img/new.gif" style="margin:-10px 1px 0px 4px;" /></a></li>-->
+						  
+                                                    </ul>  
+                                                </li>	
+	
+						<li class="treeview"> <a href="https://gmcmum.nmcindia.ac.in/faq"> <i class="fa fa-question"></i> <span>FAQ</span> <i class="fa fa-angle-left pull-right"></i> </a>
+						<ul class="treeview-menu">
+													  <li> <a href="https://gmcmum.nmcindia.ac.in/assets/doc/bas_manual.pdf" target="_blank"> <i class="fa fa-angle-double-right"></i> BAS Manual </a></li> 
+						 						 
+						  <!--<li><a href="https://gmcmum.nmcindia.ac.in/faq/public_faq" target="_blank"><i class="fa fa-angle-double-right"></i> General Questions</a></li>-->
+						  <li><a href="https://attendance.gov.in/faq/error_code" target="_blank"><i class="fa fa-angle-double-right"></i> Error Codes</a></li>
+						  
+						<!--  <li><a href="https://gmcmum.nmcindia.ac.in/faq/compatible_devices"><i class="fa fa-angle-double-right"></i> BAS Compatible Devices</a></li>-->
+						<li><a href="https://attendance.gov.in/faq/compatible_devices" target="_blank"><i class="fa fa-angle-double-right"></i> BAS Compatible Devices</a></li>
+						  
+						  
+							 						  <li><a href="https://gmcmum.nmcindia.ac.in/assets/doc/Nodal_manual.pdf" target="_blank"><i class="fa fa-angle-double-right"></i> Nodal Officer Manual </a></li>  
+						  <li><a href="https://gmcmum.nmcindia.ac.in/assets/doc/employee_manual_v1.pdf" target="_blank"><i class="fa fa-angle-double-right"></i>Users User Manual</a></li>  
+						   						   
+						    						  <li><a href="https://gmcmum.nmcindia.ac.in/assets/doc/transfer_manual_v1.pdf" target="_blank"><i class="fa fa-angle-double-right"></i>Transfer Manual</a></li>
+						  <li><a href="https://gmcmum.nmcindia.ac.in/assets/doc/Dopt-order Dated 22.06.2015.pdf"><i class="fa fa-angle-double-right"></i> DoPT Order Dated 22.06.2015  </a></li>
+						      <li><a href="https://gmcmum.nmcindia.ac.in/assets/doc/Regarding-Biometric-AttendanceSystem.pdf"><i class="fa fa-angle-double-right"></i> Note dated 02.06.2015</a></li> 
+						      <li><a href="https://gmcmum.nmcindia.ac.in/assets/doc/OfficeMemo.pdf"><i class="fa  fa-angle-double-right"></i>OM dated 21.11.2014 </a></li>
+												</ul>
+					  </li>
+					
+					 <li><a href="https://gmcmum.nmcindia.ac.in/contactus"><i class="fa fa-angle-double-right"></i> Support<!--<img src="https://gmcmum.nmcindia.ac.in/assets/img/new.gif" style="margin:-10px 1px 0px 4px;" />--></a></li>
+                          
+                    </ul>
+					
+					
+					
+       
+					
+					
+                </section>
+                <!-- /.sidebar -->
+            </aside>
+            
+<script>
+    $(".treeview-menu li").on("click", function() {
+      $(".treeview-menu li").removeClass("active");
+      $(this).addClass("active");
+    });
+
+</script>
+<style>.sidebar .sidebar-menu .active .treeview-menu {
+    display: block;
+}</style>
+<style>
+.nic {
+    background: rgba(0, 0, 0, 0) url("/assets/img/nic.png") no-repeat scroll 0 0;
+    box-sizing: border-box;
+    display: block;
+    height: 31px;   
+    width: 62px;
+}
+.ashok {
+    background: rgba(0, 0, 0, 0) url("/assets/img/ashok.png") no-repeat scroll 0 0;
+    box-sizing: border-box;
+    display: block;
+    height: 31px;
+    width: 62px;
+}
+.aadhaar{float:right;}
+@media only screen and (max-width: 350px) {
+    /* For mobile phones: */
+   .aadhaar{margin-top:0px;}
+}
+.btn-primary {
+    background-color: #337ab7;
+    border-color: #2e6da4;
+    color: #fff;
+}
+.select {
+	position: relative;
+	display: inline-block;
+	width: 100%;
+	margin-bottom: 15px;
+}  
+
+.select select {
+	display: inline-block;
+	width: 100%;
+	padding: 10px 15px;
+	cursor: pointer;
+	color: #fff;
+	font-weight:bold;
+	border: 0;
+	border-radius: 0;
+	outline: 0;
+	background: #1CC09F;
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+}
+
+.select select::-ms-expand {
+	display: none;
+}
+
+.select__arrow {
+	position: absolute;
+	top: 16px;
+	right: 15px;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+	border-width: 8px 5px 0 5px;
+	border-style: solid;
+	border-color: #fff transparent transparent transparent;
+}
+.skin-black .sidebar > .sidebar-menu > li > a:hover {   
+    font-size: 13px !important;
+    font-weight: bold !important;
+}
+.sidebar .sidebar-menu > li > a {    
+   
+    font-size: 13px !important;
+    font-weight: bold !important;
+    padding: 20px 5px 12px 10px !important;
+}
+
+
+</style>
+<script type="text/javascript">var login_token = "40eeb73828720daad3a350ba07c9222c";</script>
+<aside class="right-side"> 
+  <!-- Content Header (Page header) -->
+  <section class="content-header">
+    <h1>Login to Biometric Attendance System (BAS) <small> </small> </h1>
+    <ol class="breadcrumb">
+      <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
+      <li class="active">Login to AEBAS </li>
+    </ol>
+  </section>
+  
+  <!-- Main content -->
+  <section class="content"> 
+    
+    <!-- content top content --> 
+    
+    <!-- top row -->
+    <div class="row">
+      <div class="col-xs-12 connectedSortable"> </div>
+      <!-- /.col --> 
+    </div>
+    <!-- /.row --> 
+    
+    <!-- Main row -->
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="col-md-6">
+          <div class="box box-primary">
+            <div class="box-body">
+              
+              <div class="tab-content">
+                <div class="tab-pane active" id="org">
+               
+                <div><strong style="color:green;padding:5px;"></strong></div>
+                <div><strong></strong></div>
+                <form action="https://gmcmum.nmcindia.ac.in/auth/login/1" class="form-signin" autocomplete="off" method="post" accept-charset="utf-8"><input type="hidden" name="li_token" value="a8a66ec81ad278ab6bafbf8b11020990">
+                
+                
+                    <div class="form-group">
+												<input type="text" class="form-control" maxlength="30" placeholder="Username" name="login" id="name" autocomplete="off" value="" title="Enter Username for nodal login or att_id for emp login" required >
+						<input type="hidden" class="form-control" placeholder="en_user" name="lang" id="lang">
+						
+                    </div>
+                    <div class="form-group">
+                    					<input type="password" class="form-control" maxlength="15" placeholder="Password" name="password"  id="pass" value="" title="Please Enter Password" required>
+                    </div> 
+                    <div class="form-group">
+                    	<p>
+		<b>Enter the code exactly as it appears:</b>
+		<img src="nmc-assets/captcha/captcha.php" height="50" id="captcha_code"/>
+		<a class="small" href="javascript:void(0)" onclick="document.getElementById('captcha_code').src='nmc-assets/captcha/captcha.php?'+Math.random(); document.getElementById('captcha_code').focus();" id="change-image"><b>Change text</b></a>
+		</p>		
+		<input type="text" id="captcha" class="form-control" placeholder="Confirmation Code" name="captcha" title="Please Enter Captcha Code" />
+		
+		
+			
+	                    </div>								
+               
+                <div class="footer"> 
+				<div style="float:left; width:30%;margin-bottom: 10px;"><a href="https://gmcmum.nmcindia.ac.in/auth/forgotpassword" style="color:#000080!important;"><b>Forgot Password</b></a></div>
+								
+				
+				<div style="margin-bottom: 10px;"><a href="https://gmcmum.nmcindia.ac.in/update/emplogin" style="color:#000080!important;"><b>Don't have an account? Click here</b></a></div>				
+				<input type="hidden" id="refurl" name="refurl" value="" />	
+                    <button type="submit" class="btn bg-olive btn-block" id="signin" onclick="md5init();">Sign me in</button>  
+                </div>           
+           </form>              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /.form div 2 -->
+      
+      <div class="col-md-6">
+        <div class="box box-warning">
+        
+          <div class="box-body">
+          
+		   
+          
+         <strong>Instructions for using Login:</strong><br />
+            <br />
+			
+			1.To access the Employee corner, you can login using the 8 digit Attendance/Registration ID. <br/>
+            <br/>
+			Please follow the below process to get an account			<br/>
+            <ol>
+              <li>Click on the Do not have an account? Click Here.</li>
+              <li>Enter the 8 digit Attendance/Registration ID.</li>
+              <li>Enter Captcha code as displayed in image.</li>
+			  <li>Generate OTP to sign in to employee corner</li>
+            </ol>
+		
+			2.  Once you create your account you can setup a password for regular usage, in case you forget the password you try to reset the password using the Forgot password link.			<br/>	<br/>
+			3. Nodal & Reporting officers can also login from , and the system would welcome you to the Employee corner and you can switch the view to the management console.				 <br/>    	<br/>   
+			<b>Note: </b><br/> 
+a. If you have already generated an OTP which is valid, This OTP is now your password for login to BAS. <br/>
+            <br/>
+           				<br/>
+			 <!--<br/><a href="https://gmcmum.nmcindia.ac.in/update/emplogin" class="btn btn-success">Don't Have an Account? Click Here</a> .-->
+			</div>
+        </div>
+      </div>
+      <div class="row"></div>
+    </div>
+    </div>
+    <!-- /.form --> 
+    
+  </section>
+  <!-- /.content --> 
+  
+   <section class="content" style="background-color:#283643; min-height: 84px;">
+     <center style="color:#fff;"><h6 style="font-size:14px; font-weight:bold; color:#fff;">
+		 
+		  	
+				 <i class="fa fa-phone" aria-hidden="true"></i> Contact -  011 - 25367041				 				 <i class="fa fa-user" aria-hidden="true" ></i> Email - support[dot]aebas[at]nmc.org.in				 				 
+		         <br/>&copy; 2014 - 2026 Attendance.gov.in. All rights reserved. <br/> <br/>
+		
+		<span style="font-size:13px !important; line-height:1; font-weight:normal !important; margin:40px !important;">© Site is designed and hosted by National Informatics Centre (NIC), Government of India.</span> </h6></center>
+		
+		<div class="row" style="width:99% !important;"><span style="float:right;"><img src="nmc-assets/img/nic_logo.png" width="154" height="29" alt="NIC"></span></div>
+  </section>
+  
+</aside>
+</div>
+
+        <script src="nmc-assets/js/jquery.min.js"></script>
+        <!-- Bootstrap -->
+        <script src="nmc-assets/js/bootstrap.min.js" type="text/javascript"></script>
+        <!-- Site App -->
+        <script src="nmc-assets/js/app.js" type="text/javascript"></script>
+
+		
+
+    
+
+<style>
+body {
+    zoom: 1.1;
+}
+
+.messageboxerror{ color:#F00; padding:5px;}
+.required{ color:#F00;}
+.form-control {
+    border-radius: 5px !important;
+    color: #999;
+    height: 50px;
+    margin: 10px 0;
+    padding: 10px;
+}
+.bg-olive {
+    background-color: #1CC09F !important;
+}
+
+.btn { 
+  padding: 10px !important;
+  font-size: 20px !important;;
+  display: block;
+ 
+  border: none !important;;
+  color: #fff !important;
+  border-radius: 5px !important;
+  font-weight:bold !important;
+}
+a {
+    color: #1CC09F;
+}
+.skin-black .sidebar > .sidebar-menu > li > a:hover {   
+    font-size: 13px !important;
+    font-weight: bold !important;
+}
+.sidebar .sidebar-menu > li > a {
+    
+   
+    font-size: 13px !important;
+    font-weight: bold !important;
+    padding: 20px 5px 12px 10px !important;
+}
+</style>
+<script>
+	 
+			 
+			 function isNumberKey(evt){
+var charCode = (evt.which) ? evt.which : event.keyCode
+    if (charCode > 31 && (charCode < 48 || charCode > 57))
+        return false;
+        
+    return true;
+}
+
+</script>
+<script src="nmc-assets/js/aes.js"></script>
+<script src="nmc-assets/js/pbkbf2.js"></script>
+<script src="nmc-assets/js/encrypt.js"></script>
+<script>
+function change_captcha(){
+$.ajax({
+				type : "GET",
+				url :"https://gmcmum.nmcindia.ac.in/assets/captcha/captcha.php",
+				success: function (data){
+				$('#captcha_img').html(data).fadeIn('slow');
+				}
+		});
+				
+	
+}
+
+function empty_val(){
+$('#name').val('');	
+}
+
+function enc_conf(conf){
+	if(conf !=''){
+		var confp = enc_pas2(conf);
+		//console.log(confp);
+		$('#pass').val(confp);
+	}else{
+		return false;
+	}
+	
+}
+	
+$(function(){
+
+ $('button#signin').on('click',function(){
+//alert(makehash());
+var secure = 'zTMQEygqnYESkEKx'+'*_*'+$('#pass').val();
+if(secure !=''){
+enc_conf(secure);
+}else{
+	return false;
+}
+		
+  });
+  
+});
+		
+function refreshCaptcha() {
+	$("#captcha_code").attr('src','http://attendance.gov.in/assets/captcha/captcha.php');
+}		
+		
+		
+</script>
+<!--Added on 4-10-22 start-->
+<div id="myModal" class="modal" role="dialog">
+  <div class="modal-dialog" style="width:50%!important; overflow:hidden !important;">
+  
+   <div class="modal-content" style="width:100%!important; overflow:hidden !important;">
+     <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        
+      </div>
+        <div class="modal-body" style="font-size:16px;overflow:hidden;">
+         <p style="text-align:center!important;color:red;font-weight:bold;">
+   You are not allowed to access current resources. Your official URL is this. Keep the same for future references. You are redirected there !
+ <br><br>आपको वर्तमान संसाधनों तक पहुँचने की अनुमति नहीं है। आपका आधिकारिक यूआरएल यह है। इसे भविष्य के संदर्भ के लिए सुरक्षित रखें। आपको वहां पुनर्निर्देशित किया गया है!
+</p>
+ 
+        </div>
+    </div>
+</div>
+</div>
+<!--Added on 4-10-22 end-->
+</body></html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NextGen eHospital dashboard">
+    <title>NextGen eHospital | Dashboard</title>
+    <link rel="stylesheet" href="assets/css/nextgen-ehospital.css">
+</head>
+<body>
+    <header class="brand-header">
+        <div class="government-brand">
+            <span class="government-brand__mark" aria-hidden="true">MH</span>
+            <span>Ministry of Health<br>and Family Welfare<small>Government of India</small></span>
+        </div>
+        <a class="nextgen-brand" href="https://nextgen.ehospital.gov.in/" aria-label="NextGen eHospital">
+            <span class="nextgen-brand__symbol" aria-hidden="true">e</span>
+            <span><strong>NextGen</strong><b>Hospital</b></span>
+        </a>
+        <div class="nic-brand">
+            <span class="nic-brand__seal" aria-hidden="true">✓</span>
+            <span>National Informatics Centre<small>Integrated: M1, M2, M3</small></span>
+        </div>
+    </header>
+
+    <nav class="dashboard-nav" aria-label="Dashboard navigation">
+        <h1>Dashboard <span>( Last Updation: 07/12/2026 12:23:46 )</span></h1>
+        <div class="dashboard-nav__links">
+            <a class="nav-button nav-button--home" href="https://nextgen.ehospital.gov.in/dashboard/">⌂ Home</a>
+            <a class="nav-button nav-button--active" href="https://nextgen.ehospital.gov.in/dashboard/hospital-dashboard">▦ Hospital Wise View</a>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <section class="filter-panel" aria-label="Dashboard filters">
+            <label class="filter-field">
+                <span>Organization</span>
+                <select id="organizationFilter">
+                    <option>All</option>
+                    <option>Ministry of Health and Family Welfare</option>
+                </select>
+            </label>
+            <label class="filter-field">
+                <span>State</span>
+                <select id="stateFilter">
+                    <option>All</option>
+                    <option>Maharashtra</option>
+                    <option>Delhi</option>
+                    <option>Karnataka</option>
+                    <option>Tamil Nadu</option>
+                    <option>Uttar Pradesh</option>
+                </select>
+            </label>
+            <label class="filter-field">
+                <span>Health Facility</span>
+                <select id="facilityFilter">
+                    <option>All</option>
+                    <option>Government Medical College and GT Hospital, Mumbai</option>
+                </select>
+            </label>
+            <button class="export-button" id="exportButton" type="button" aria-label="Export dashboard data to Excel">
+                <span aria-hidden="true">X</span><small>↓</small>
+            </button>
+            <button class="reset-button" id="resetButton" type="button">Reset</button>
+        </section>
+
+        <section class="overview-grid" aria-label="Hospital registration overview">
+            <article class="dashboard-card registration-card">
+                <div class="card-heading">
+                    <h2>Patient Registration Overview</h2>
+                    <span class="card-menu" aria-hidden="true">⋮</span>
+                </div>
+                <div class="registration-chart">
+                    <div class="donut-chart" role="img" aria-label="67 percent new registrations, 29 percent revisit, 4 percent casualty">
+                        <div class="donut-chart__hole"><strong>835.6M</strong><span>Patients</span></div>
+                    </div>
+                    <ul class="chart-legend">
+                        <li><i class="legend-dot legend-dot--new"></i><span>New</span><strong>67%</strong></li>
+                        <li><i class="legend-dot legend-dot--revisit"></i><span>Revisit</span><strong>29%</strong></li>
+                        <li><i class="legend-dot legend-dot--casualty"></i><span>Casualty</span><strong>3.83%</strong></li>
+                    </ul>
+                </div>
+                <p class="card-caption">Patient registrations by category</p>
+            </article>
+
+            <article class="dashboard-card total-card">
+                <div class="total-card__number">835,634,494</div>
+                <p>Total Patient Registration till 06/12/2026</p>
+                <div class="registration-breakdown">
+                    <div class="breakdown-item breakdown-item--new">
+                        <strong>557,555,094</strong><span>New</span><b>67%</b>
+                    </div>
+                    <div class="breakdown-item breakdown-item--revisit">
+                        <strong>246,103,656</strong><span>Revisit</span><b>29%</b>
+                    </div>
+                    <div class="breakdown-item breakdown-item--casualty">
+                        <strong>31,975,744</strong><span>Casualty</span><b>3.83%</b>
+                    </div>
+                </div>
+                <div class="gauge" role="img" aria-label="Patient registration category distribution">
+                    <div class="gauge__arc"></div>
+                    <span class="gauge__needle"></span>
+                </div>
+            </article>
+        </section>
+
+        <section class="summary-grid" aria-label="Hospital activity">
+            <article class="dashboard-card summary-card">
+                <div class="summary-icon summary-icon--blue" aria-hidden="true">▤</div>
+                <div><span>Prescriptions Generated</span><strong>0</strong><small>Today</small></div>
+                <div class="summary-total"><strong>0</strong><small>Total</small></div>
+            </article>
+            <article class="dashboard-card summary-card">
+                <div class="summary-icon summary-icon--green" aria-hidden="true">▣</div>
+                <div><span>Appointments</span><strong>0</strong><small>Today</small></div>
+                <div class="summary-total"><strong>0</strong><small>Total</small></div>
+            </article>
+            <article class="dashboard-card summary-card">
+                <div class="summary-icon summary-icon--orange" aria-hidden="true">♙</div>
+                <div><span>Admissions</span><strong>0</strong><small>Today</small></div>
+                <div class="summary-total"><strong>0</strong><small>Total</small></div>
+            </article>
+        </section>
+
+        <section class="charts-grid" aria-label="Registration analytics">
+            <article class="dashboard-card analytics-card">
+                <div class="card-heading"><h2>Patient Registration Trend</h2><span class="chart-period">Last 7 days</span></div>
+                <div class="bar-chart" role="img" aria-label="Bar chart showing patient registration activity over seven days">
+                    <div class="bar-chart__y-axis"><span>100k</span><span>75k</span><span>50k</span><span>25k</span><span>0</span></div>
+                    <div class="bar-chart__plot">
+                        <div class="bar-chart__grid"></div>
+                        <div class="bar-chart__bars">
+                            <span style="--bar-height: 48%"></span><span style="--bar-height: 64%"></span>
+                            <span style="--bar-height: 56%"></span><span style="--bar-height: 76%"></span>
+                            <span style="--bar-height: 67%"></span><span style="--bar-height: 88%"></span>
+                            <span style="--bar-height: 80%"></span>
+                        </div>
+                        <div class="bar-chart__x-axis"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="dashboard-card analytics-card facility-card">
+                <div class="card-heading"><h2>Health Facility Summary</h2><span class="card-menu" aria-hidden="true">⋮</span></div>
+                <div class="facility-visual"><span class="facility-visual__pin">+</span></div>
+                <div class="facility-caption"><strong>All Health Facilities</strong><span>Hospital Wise View</span></div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="dashboard-footer">
+        <span>NextGen eHospital Dashboard</span>
+        <span>National Informatics Centre (NIC)</span>
+    </footer>
+    <script src="assets/js/nextgen-ehospital.js"></script>
+</body>
+</html>
